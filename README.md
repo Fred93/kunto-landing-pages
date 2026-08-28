@@ -1,6 +1,6 @@
 # Kunto — Landing pages
 
-> Une série de **6 landing pages** conçues et développées pour [Kunto](https://kunto.fr), plateforme française de **sport-santé et nutrition adaptée** (activité physique adaptée, nutrition, accompagnement humain). Toutes sont **en production**, intégrées dans un WordPress + Salient + WPBakery, et servies dans le cadre de campagnes B2B (hôpitaux, laboratoires, associations, entreprises) et B2C.
+> Une série de **5 landing pages B2B** conçues et développées pour [Kunto](https://kunto.fr), plateforme française de **sport-santé et nutrition adaptée** (activité physique adaptée, nutrition, accompagnement humain). Toutes sont **en production**, intégrées dans un WordPress + Salient + WPBakery, et servies dans le cadre de campagnes ciblées : hôpitaux, laboratoires pharmaceutiques, associations de patients, entreprises.
 
 ---
 
@@ -13,7 +13,6 @@
 | 3 | **Oncologie · Hôpitaux, CHU & Cliniques** | Directions médicales et soignantes | [kunto.fr/oncologie-hopitaux](https://kunto.fr/oncologie-hopitaux/) |
 | 4 | **Oncologie · Laboratoires pharmaceutiques** | Patient Support Programs (PSP) | [kunto.fr/oncologie-laboratoires](https://kunto.fr/oncologie-laboratoires/) |
 | 5 | **Oncologie · Associations de patients** | Associations et partenaires | [kunto.fr/oncologie-associations](https://kunto.fr/oncologie-associations/) |
-| 6 | **BtoC · Grand public** | Particuliers (application mobile) | *En pré-production (draft privé)* |
 
 ---
 
@@ -38,10 +37,6 @@
 ### 5. Oncologie · Associations
 
 ![LP Associations](screenshots/05-lp-associations.png)
-
-### 6. BtoC · Grand public *(draft)*
-
-![LP BtoC](screenshots/06-lp-btoc.png)
 
 ---
 
@@ -122,7 +117,6 @@ kunto-landing-pages/
 ├── 03-lp-hopitaux.html         # LP #3 · Oncologie / Hôpitaux
 ├── 04-lp-laboratoire.html      # LP #4 · Oncologie / Laboratoires
 ├── 05-lp-associations.html     # LP #5 · Oncologie / Associations
-├── 06-lp-btoc.html             # LP #6 · BtoC / Grand public
 ├── assets/
 │   ├── logos/                  # Logos partenaires (Institut Curie, Léon Bérard, Unicancer…)
 │   └── mockup-oncologie-hero.png
