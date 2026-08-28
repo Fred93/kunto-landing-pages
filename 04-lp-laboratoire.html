@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kunto | Oncologie - Laboratoires pharmaceutiques</title>
+  <meta name="description" content="Enrichissez vos programmes patients en oncologie avec un accompagnement personnalisé en activité physique adaptée et nutrition." />
+
+  <style>
+    :root{
+      --orange:#FFAF6D;
+      --orange-strong:#FF7A3D;
+      --pink:#EF4663;
+      --cream:#FEFBF8;
+      --peach:#FCE2CB;
+      --ink:#152050;
+      --text:#3E4765;
+      --muted:#6E7588;
+      --line:#EAE7E4;
+      --white:#FFFFFF;
+      --green:#36A86F;
+      --purple:#7568C9;
+      --shadow:0 18px 48px rgba(21,32,80,.08);
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:#fff;
+      line-height:1.55;
+    }
+
+    a{text-decoration:none;color:inherit}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(234,231,228,.9);
+    }
+
+    .nav{
+      min-height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{display:inline-flex;align-items:center;}
+    .brand .logo{height:36px;width:auto;display:block;}
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .nav-note{
+      font-size:13px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:50px;
+      padding:0 23px;
+      border-radius:12px;
+      border:1px solid transparent;
+      font-weight:850;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(90deg,var(--orange-strong),var(--pink));
+      box-shadow:0 10px 24px rgba(239,70,99,.14);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      border-color:var(--line);
+      color:var(--ink);
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+
+    .hero{
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 84% 18%,rgba(255,175,109,.22),transparent 22%),
+        radial-gradient(circle at 70% 82%,rgba(239,70,99,.08),transparent 25%),
+        linear-gradient(180deg,#fff 0%,#fff 76%,var(--cream) 100%);
+    }
+
+    .hero-grid{
+      min-height:650px;
+      padding:74px 0 62px;
+      display:grid;
+      grid-template-columns:1.04fr .96fr;
+      gap:62px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#FFF2E8;
+      color:#C56022;
+      font-size:13px;
+      font-weight:850;
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:0 0 22px;
+      max-width:760px;
+      font-size:clamp(42px,5vw,66px);
+      line-height:1.03;
+      letter-spacing:-2.8px;
+    }
+
+    .lead{
+      margin:0;
+      max-width:700px;
+      color:var(--text);
+      font-size:19px;
+    }
+
+    .hero-actions{
+      margin-top:30px;
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .microcopy{
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    /* APP MOCKUP — image détourée (2 iPhones : onboarding oncologie + dashboard patient) */
+    .app-stage{
+      position:relative;display:flex;align-items:center;justify-content:center;
+      min-height:520px;padding:20px 0;
+    }
+    .app-stage:before{
+      content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(60% 50% at 70% 60%,rgba(255,175,109,.35) 0%,rgba(255,175,109,0) 70%),
+        radial-gradient(45% 45% at 25% 40%,rgba(239,70,99,.18) 0%,rgba(239,70,99,0) 70%);
+      filter:blur(4px);
+    }
+    .app-mockup-img{
+      position:relative;z-index:1;max-width:100%;height:auto;
+      max-height:600px;width:auto;display:block;
+      filter:drop-shadow(0 20px 40px rgba(21,32,80,.18)) drop-shadow(0 6px 12px rgba(21,32,80,.08));
+    }
+
+    /* MARQUEE bandeau logos partenaires oncologiques (pattern LP Hopitaux) */
+    .marquee-section{padding:32px 0 24px;background:#fff;overflow:hidden;}
+    .marquee{position:relative;overflow:hidden;}
+    .marquee:before,.marquee:after{
+      content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none;
+    }
+    .marquee:before{left:0;background:linear-gradient(90deg,#fff,transparent);}
+    .marquee:after{right:0;background:linear-gradient(270deg,#fff,transparent);}
+    .marquee .track{
+      display:flex;align-items:center;gap:56px;width:max-content;
+      animation:kmarquee 55s linear infinite;
+    }
+    .marquee:hover .track{animation-play-state:paused;}
+    .marquee .slot{
+      flex:0 0 220px;height:70px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .marquee .slot img{
+      max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+      filter:grayscale(1);opacity:.72;transition:filter .3s,opacity .3s;
+    }
+    .marquee .slot img:hover{filter:grayscale(0);opacity:1;}
+    @keyframes kmarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    @media (prefers-reduced-motion:reduce){
+      .marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:100%;row-gap:20px;gap:40px;}
+      .marquee:before,.marquee:after{display:none;}
+    }
+
+    /* Proof */
+    .numbers{
+      padding:22px 0 50px;
+      background:var(--cream);
+    }
+
+    .numbers-bar{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      background:#fff;
+      border:1px solid #F0E5DE;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .number{
+      padding:27px 28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+    }
+
+    .number + .number{border-left:1px solid var(--line)}
+
+    .number strong{
+      font-size:34px;
+      line-height:1;
+      white-space:nowrap;
+      font-family:inherit;
+      font-style:normal;
+      font-weight:900;
+    }
+
+    .number span{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+      font-family:inherit;
+      font-style:normal;
+    }
+
+    section{padding:82px 0}
+    .soft{background:var(--cream)}
+    .center{text-align:center}
+
+    .section-kicker{
+      font-size:13px;
+      font-weight:900;
+      color:var(--orange-strong);
+      text-transform:uppercase;
+      letter-spacing:.8px;
+    }
+
+    .section-title{
+      margin:8px auto 16px;
+      max-width:990px;
+      font-size:clamp(32px,3.6vw,47px);
+      line-height:1.08;
+      letter-spacing:-1.6px;
+    }
+
+    .section-copy{
+      max-width:810px;
+      margin:0 auto;
+      color:var(--text);
+      font-size:17px;
+    }
+
+    /* APA benefits */
+    .benefits{
+      margin-top:38px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .card{
+      padding:24px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:#fff;
+      box-shadow:0 8px 22px rgba(21,32,80,.04);
+      text-align:left;
+    }
+
+    .icon{
+      width:52px;height:52px;border-radius:14px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#FFE9D5 0%,#FFF0F4 100%);
+      color:var(--pink);
+      margin-bottom:16px;
+      box-shadow:0 6px 16px rgba(239,70,99,.10),inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .icon svg{width:26px;height:26px;stroke:var(--pink);stroke-width:1.8;fill:none;}
+
+    .card h3{
+      margin:0 0 8px;
+      font-size:18px;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .source{
+      margin-top:18px;
+      font-size:12px;
+      color:#858A9B;
+    }
+
+    /* Personalisation block */
+    .psp-visual{
+      max-width:900px;
+      margin:38px auto 0;
+      padding:30px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:#fff;
+      box-shadow:0 12px 34px rgba(21,32,80,.05);
+    }
+
+    .psp-header{
+      display:flex;
+      justify-content:center;
+      margin-bottom:22px;
+    }
+
+    .program-pill{
+      padding:10px 18px;
+      border-radius:999px;
+      background:#FFF2E8;
+      color:#B9531B;
+      font-size:13px;
+      font-weight:900;
+    }
+
+    .patient-paths{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .patient-path{
+      padding:22px;
+      border-radius:18px;
+      background:var(--cream);
+      border:1px solid var(--line);
+      text-align:left;
+    }
+
+    .patient-path .profile{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .patient-path h3{
+      margin:7px 0 12px;
+      font-size:21px;
+    }
+
+    .metric{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      padding:8px 0;
+      border-bottom:1px dashed #DDDCE5;
+      font-size:14px;
+    }
+
+    .metric:last-child{border-bottom:0}
+
+    .psp-message{
+      margin-top:20px;
+      text-align:center;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .mid-cta{
+      margin-top:30px;
+      text-align:center;
+    }
+
+    /* Solution */
+    .solution-intro{
+      margin:34px auto 0;
+      max-width:900px;
+      padding:22px 24px;
+      border-radius:18px;
+      background:#FFF7F1;
+      border:1px solid #F1DED1;
+      text-align:center;
+    }
+
+    .solution-intro strong{
+      display:block;
+      font-size:20px;
+      margin-bottom:7px;
+    }
+
+    .solution-intro p{
+      margin:0;
+      color:var(--text);
+      font-size:16px;
+    }
+
+    .solution-grid{
+      margin-top:30px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .solution-card{
+      padding:26px;
+      border-radius:20px;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+
+    .solution-card .num{
+      font-size:13px;
+      font-weight:900;
+      color:var(--pink);
+    }
+
+    .solution-card h3{
+      margin:10px 0 8px;
+      font-size:21px;
+      line-height:1.15;
+    }
+
+    .solution-card .benefit{
+      margin:0 0 10px;
+      font-weight:850;
+      color:var(--ink);
+    }
+
+    .solution-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .lab-benefit{
+      margin-top:24px;
+      padding:20px 24px;
+      border-radius:18px;
+      border:1px solid #F0DED2;
+      background:#FFF6EF;
+      text-align:center;
+      font-size:18px;
+      font-weight:900;
+    }
+
+    .pharma-proof{
+      margin-top:18px;
+      text-align:center;
+      font-size:14px;
+      color:var(--text);
+      font-weight:750;
+    }
+
+    /* Testimonials (pattern LP Hopitaux) */
+    .testimonials{
+      margin-top:36px;display:grid;
+      grid-template-columns:minmax(260px,320px) 1fr;
+      gap:26px;align-items:stretch;
+    }
+
+    .video-card{
+      position:relative;border-radius:22px;overflow:hidden;
+      border:1px solid var(--line);background:#0f0d0b;
+      aspect-ratio:9/16;max-height:560px;justify-self:center;width:100%;
+      box-shadow:0 18px 40px rgba(21,32,80,.14);
+    }
+
+    .quote-card{
+      padding:34px 34px;border-radius:22px;border:1px solid #F0E2E7;
+      background:linear-gradient(160deg,#FFF,#FFF5F8);
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .quote-mark{
+      font-size:64px;line-height:.5;color:var(--pink);
+      font-family:Georgia,serif;height:24px;
+    }
+    .quote-text{
+      margin:18px 0 22px;font-size:17px;line-height:1.55;font-weight:500;
+      font-style:italic;color:var(--ink);
+    }
+    .quote-name{
+      font-size:13px;color:var(--pink);font-weight:800;
+      letter-spacing:.04em;text-transform:uppercase;
+    }
+    .quote-role{
+      font-size:13px;color:var(--muted);font-weight:500;margin-top:2px;
+      text-transform:none;letter-spacing:0;
+    }
+    .quote-signature{display:flex;align-items:center;gap:14px;}
+    .quote-avatar{
+      width:72px;height:72px;border-radius:50%;object-fit:cover;flex-shrink:0;
+      background:#e8f4f8;
+      box-shadow:0 0 0 4px #e8f4f8, 0 4px 14px rgba(21,32,80,.10);
+    }
+
+    /* VIDEO card réelle (pattern LP Hopitaux) */
+    .video-card video{
+      width:100%;height:100%;object-fit:cover;display:block;background:#0f0d0b;
+    }
+    .video-caption{
+      position:absolute;left:0;right:0;bottom:0;
+      padding:44px 22px 20px;
+      background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.88) 100%);
+      color:#fff;pointer-events:none;
+    }
+    .video-caption strong{font-size:17px;display:block;font-weight:800;}
+    .video-caption span{font-size:13px;opacity:.88;display:block;margin-top:2px;}
+
+    /* Astérisque champ obligatoire */
+    .req{color:#dc2626;font-weight:800;}
+
+    /* Contact */
+    .contact{
+      background:
+        radial-gradient(circle at 12% 25%,rgba(255,175,109,.18),transparent 25%),
+        radial-gradient(circle at 88% 60%,rgba(239,70,99,.12),transparent 25%),
+        var(--cream);
+    }
+
+    .contact-heading{
+      max-width:800px;
+      margin:0 auto 34px;
+      text-align:center;
+    }
+
+    .contact-choice{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .agenda-card,
+    .form-card{
+      padding:34px;
+      border-radius:24px;
+      border:1px solid #F0E7E1;
+      background:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .agenda-card{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:linear-gradient(145deg,#FFF8F3,#fff);
+    }
+
+    .agenda-card h3{
+      margin:8px 0 12px;
+      font-size:28px;
+      line-height:1.15;
+    }
+
+    .agenda-card p{
+      margin:0 0 22px;
+      color:var(--text);
+    }
+
+    .or{
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      font-weight:850;
+      margin:8px 0 0;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .field.full{grid-column:1/-1}
+
+    .field label{
+      font-size:13px;
+      font-weight:850;
+    }
+
+    .field input,.field textarea,.field select{
+      width:100%;
+      padding:13px 14px;
+      border:1.5px solid #DADCE5;
+      border-radius:11px;
+      outline:none;
+      color:var(--ink);
+      background:#fff;
+      font-family:inherit;
+      font-size:15px;
+    }
+
+    .field input:focus,.field textarea:focus,.field select:focus{
+      border-color:var(--pink);
+      box-shadow:0 0 0 3px rgba(239,70,99,.08);
+    }
+
+    .field textarea{
+      min-height:94px;
+      resize:vertical;
+    }
+
+    .required{color:var(--pink)}
+    .optional{color:#8D92A1;font-weight:500}
+    .form-btn{width:100%;margin-top:14px}
+
+    .privacy{
+      margin-top:9px;
+      font-size:11px;
+      color:#8A8FA2;
+    }
+
+    footer{background:#0f0d0b;color:#9a938a;padding:38px 0;text-align:center;}
+    footer img{height:28px!important;width:auto!important;max-width:120px;margin:0 auto 12px;opacity:.95;display:inline-block;}
+    footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+    footer a{color:#cfc7bc;text-decoration:none;font-size:14px;}
+    footer .cr{font-size:12px;margin-top:8px;}
+
+    @media(max-width:980px){
+      .hero-grid,.contact-choice{grid-template-columns:1fr}
+      .benefits{grid-template-columns:repeat(2,1fr)}
+      .solution-grid{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+      .app-stage{min-height:470px}
+    }
+
+    @media(max-width:680px){
+      .wrap{width:min(calc(100% - 24px),var(--max))}
+      .nav-note{display:none}
+      .nav .btn{padding:0 14px;font-size:13px;min-height:44px}
+      .brand .logo{height:30px;}
+      h1{font-size:42px}
+      .hero-grid{padding-top:48px}
+      .numbers-bar,.benefits,.solution-grid,.patient-paths{grid-template-columns:1fr}
+      .number + .number{border-left:0;border-top:1px solid var(--line)}
+      .form-grid{grid-template-columns:1fr}
+      .agenda-card,.form-card{padding:24px}
+      section{padding:62px 0}
+      .app-stage{min-height:auto;padding:10px 0;}
+      .app-mockup-img{max-height:480px;}
+      .marquee-section{padding:22px 0 14px;}
+      .marquee .track{gap:36px;}
+      .marquee .slot{flex-basis:160px;height:60px;}
+      .video-card{min-height:280px;}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Kunto - Accueil">
+        <img class="logo" src="https://kunto.fr/wp-content/uploads/2025/12/logo-or.png" alt="Kunto" />
+      </a>
+      <div class="nav-right">
+        <span class="nav-note">Oncologie · Laboratoires pharmaceutiques</span>
+        <a class="btn btn-primary" href="#form">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Une nouvelle dimension pour vos programmes patients</div>
+
+          <h1>Renforcez l’impact de vos dispositifs d’accompagnement en oncologie.</h1>
+
+          <p class="lead">
+            Kunto s’intègre à vos Patient Support Programs (PSP) pour y ajouter un accompagnement personnalisé en activité physique adaptée et nutrition, au service de la qualité de vie, de la tolérance et de l’engagement patient.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#form">Échanger sur vos enjeux en oncologie →</a>
+          </div>
+
+          <div class="microcopy">Une solution personnalisée, guidée par des professionnels et mesurable dans la durée.</div>
+        </div>
+
+        <div class="app-stage" aria-label="Aperçu de l'application Kunto adaptée au parcours oncologique">
+          <img
+            class="app-mockup-img"
+            src="https://kunto.fr/wp-content/uploads/2026/08/kunto-lp-hopitaux-mockup-oncologie.png"
+            alt="Application Kunto — écran d'onboarding avec sélection de la pathologie « Cancer / Post-cancérologie » et écran d'entraînement personnalisé du jour."
+            width="742" height="1024"
+            loading="eager" fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- BANDEAU LOGOS PARTENAIRES ONCOLOGIQUES -->
+    <section class="marquee-section" aria-label="Partenaires et acteurs de l'oncologie">
+      <div class="wrap">
+        <div class="marquee">
+          <div class="track">
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-centre-leon-berard.jpg" alt="Centre Léon Bérard" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-institut-curie.jpg" alt="Institut Curie" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-unicancer.png" alt="Unicancer" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-patients-en-reseau.png" alt="Patients en Réseau" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-af3m.png" alt="AF3M" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-iuct-oncopole.png" alt="IUCT Oncopole" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-gefluc-france.png" alt="GEFLUC France" loading="lazy" /></div>
+            <div class="slot"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-maison-sport-sante.webp" alt="Maison Sport-Santé" loading="lazy" /></div>
+            <!-- duplication seamless -->
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-centre-leon-berard.jpg" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-institut-curie.jpg" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-unicancer.png" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-patients-en-reseau.png" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-af3m.png" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-iuct-oncopole.png" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-gefluc-france.png" alt="" loading="lazy" /></div>
+            <div class="slot" aria-hidden="true"><img src="https://kunto.fr/wp-content/uploads/2026/08/kunto-partner-maison-sport-sante.webp" alt="" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREUVES -->
+    <div class="numbers">
+      <div class="wrap">
+        <div class="numbers-bar">
+          <div class="number">
+            <strong style="color:var(--orange-strong)">+10 000</strong>
+            <span>patients accompagnés</span>
+          </div>
+
+          <div class="number">
+            <strong style="color:var(--pink)">95 %</strong>
+            <span>de satisfaction</span>
+          </div>
+
+          <div class="number">
+            <strong style="color:var(--ink)">+5</strong>
+            <span>aires thérapeutiques</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPACT AUTOUR DU TRAITEMENT -->
+    <section>
+      <div class="wrap center">
+        <div class="section-kicker">Pendant et après les traitements</div>
+
+        <h2 class="section-title">Agir sur la tolérance, la fatigue et la qualité de vie.</h2>
+
+        <p class="section-copy">
+          Fatigue, baisse des capacités physiques, effets indésirables ou difficultés nutritionnelles peuvent peser sur le quotidien
+          du patient et sur son parcours thérapeutique. L’activité physique adaptée et la nutrition permettent d’agir sur plusieurs
+          dimensions reconnues de la prise en charge.
+        </p>
+
+        <div class="benefits">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M20.5 12.6 12 21l-8.5-8.4A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 8.5 7.6Z"/><path d="M7 12.5h2.5l1.5-3 2 6 1.5-3H17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Qualité de vie</h3>
+            <p>Préserver l’autonomie et améliorer le quotidien pendant et après les traitements.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Fatigue</h3>
+            <p>Réduire l’impact de l’un des symptômes les plus fréquents du parcours oncologique.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M12 3 4 6v6c0 4.6 3.3 8.4 8 9 4.7-.6 8-4.4 8-9V6l-8-3Z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12.5 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Tolérance aux traitements</h3>
+            <p>Aider le patient à maintenir ses capacités physiques tout au long du parcours thérapeutique.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M4 19V5m0 14h16" stroke-linecap="round"/><path d="M7 16l4-4 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Engagement patient</h3>
+            <p>Donner au patient des actions concrètes à réaliser et soutenir son engagement dans la durée.</p>
+          </article>
+        </div>
+
+        <div class="source">Références : Haute Autorité de Santé · Institut national du cancer</div>
+      </div>
+    </section>
+
+    <!-- PERSONNALISATION -->
+    <section class="soft">
+      <div class="wrap center">
+        <div class="section-kicker">Engagement dans la durée</div>
+
+        <h2 class="section-title">Un accompagnement adapté à chaque patient.</h2>
+
+        <p class="section-copy">
+          Kunto conserve un cadre commun à l’échelle du PSP tout en adaptant l’accompagnement aux capacités, aux besoins et à l’évolution de chaque patient.
+        </p>
+
+        <div class="psp-visual">
+          <div class="psp-header">
+            <div class="program-pill">Même Patient Support Program</div>
+          </div>
+
+          <div class="patient-paths">
+            <div class="patient-path">
+              <div class="profile">Patient A</div>
+              <h3>Capacités préservées</h3>
+              <div class="metric"><span>Énergie</span><strong style="color:var(--green)">70 %</strong></div>
+              <div class="metric"><span>Fatigue</span><strong>Modérée</strong></div>
+              <div class="metric"><span>Programme APA</span><strong>25 min</strong></div>
+            </div>
+
+            <div class="patient-path">
+              <div class="profile">Patient B</div>
+              <h3>Capacités réduites</h3>
+              <div class="metric"><span>Énergie</span><strong style="color:var(--pink)">35 %</strong></div>
+              <div class="metric"><span>Fatigue</span><strong>Importante</strong></div>
+              <div class="metric"><span>Programme APA</span><strong>10 min</strong></div>
+            </div>
+          </div>
+
+          <div class="psp-message">
+            Un cadre commun pour le PSP. Une trajectoire individualisée pour chaque patient.
+          </div>
+        </div>
+
+        <div class="mid-cta">
+          <a class="btn btn-primary" href="#form">Voir comment Kunto s’intègre à un PSP →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section>
+      <div class="wrap">
+        <div class="center">
+          <div class="section-kicker">Intégration PSP</div>
+
+          <h2 class="section-title">Une solution conçue pour s’intégrer à vos PSP et être pilotée dans la durée.</h2>
+
+          <p class="section-copy">
+            Kunto combine rigueur médicale, personnalisation adaptative, accompagnement humain et données de suivi pour enrichir vos PSP sans complexifier leur déploiement.
+          </p>
+        </div>
+
+        <div class="solution-intro">
+          <strong>Depuis l’application Kunto, le patient accède à son programme personnalisé d’activité physique adaptée et de nutrition.</strong>
+          <p>
+            Kunto peut s’intégrer à un PSP existant ou à un nouveau dispositif, avec un accompagnement opéré par Kunto et des indicateurs définis avec le laboratoire.
+          </p>
+        </div>
+
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="num">01</div>
+            <h3>Rigueur médicale</h3>
+            <div class="benefit">Un cadre cohérent avec les enjeux thérapeutiques.</div>
+            <p>
+              Des parcours co-construits avec des médecins spécialistes et encadrés par des professionnels diplômés en activité physique adaptée.
+            </p>
+          </article>
+
+          <article class="solution-card">
+            <div class="num">02</div>
+            <h3>Personnalisation adaptative</h3>
+            <div class="benefit">Une pratique qui reste réalisable malgré l’évolution des capacités.</div>
+            <p>
+              Le programme évolue selon les capacités du patient, son état de santé, sa progression et son traitement.
+            </p>
+          </article>
+
+          <article class="solution-card">
+            <div class="num">03</div>
+            <h3>Engagement accompagné</h3>
+            <div class="benefit">Un patient guidé pour rester actif dans la durée.</div>
+            <p>
+              Des professionnels qualifiés en APA et nutrition guident le patient, répondent à ses besoins et soutiennent son engagement au fil du parcours.
+            </p>
+          </article>
+
+          <article class="solution-card">
+            <div class="num">04</div>
+            <h3>Suivi & pilotage</h3>
+            <div class="benefit">Des indicateurs pour suivre l’usage, l’engagement et la progression.</div>
+            <p>
+              Données d’usage, engagement, progression et indicateurs définis avec le partenaire permettent de suivre le déploiement et l’impact du dispositif dans la durée.
+            </p>
+          </article>
+        </div>
+
+        <div class="lab-benefit">
+          Enrichissez vos PSP avec un accompagnement personnalisé, suivi et pilotable, au service de la tolérance et de l’engagement patient.
+        </div>
+
+        <div class="pharma-proof">
+          Intégration possible en marque blanche selon le cadre du programme.
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMOIGNAGES -->
+    <section class="soft">
+      <div class="wrap">
+        <div class="center">
+          <div class="section-kicker">Témoignages</div>
+
+          <h2 class="section-title">Quand la recommandation devient une pratique réellement vécue.</h2>
+        </div>
+
+        <div class="testimonials">
+          <figure class="video-card">
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              poster="https://kunto.fr/wp-content/uploads/2025/12/kunto-review-2.jpg"
+              aria-label="Témoignage vidéo de Virginie, en rémission du cancer, patiente accompagnée par Kunto">
+              <source src="https://kunto.fr/wp-content/uploads/2025/12/kunto-review-2.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la vidéo HTML5.
+            </video>
+            <figcaption class="video-caption">
+              <strong>Virginie</strong>
+              <span>En rémission du cancer</span>
+            </figcaption>
+          </figure>
+
+          <blockquote class="quote-card">
+            <div class="quote-mark" aria-hidden="true">“</div>
+            <p class="quote-text">
+              Atteinte d’un cancer du sein découvert à mes 31 ans stade 4 avec les métastases, le sport a été pour moi une force et a renforcé mon instinct de survie. L’application Kunto apporte une réelle solution aux personnes en situation de handicap ou atteintes d’une pathologie en permettant l’accès au sport, pour tous. Kunto s’adapte à votre énergie et vous permet d’avancer en toute sérénité. Merci à Kunto 🙏
+            </p>
+            <div class="quote-signature">
+              <img class="quote-avatar"
+                   src="https://kunto.fr/wp-content/uploads/2026/01/review-3.jpg"
+                   alt="Portrait de Cyndie, patiente atteinte d'un cancer du sein, accompagnée par Kunto"
+                   width="72" height="72" loading="lazy" />
+              <div>
+                <div class="quote-name">Cyndie</div>
+                <div class="quote-role">Cancer du sein</div>
+              </div>
+            </div>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+
+        <div class="contact-heading">
+          <div class="section-kicker">Parlons de vos enjeux en oncologie</div>
+          <h2 class="section-title">Échangeons sur vos objectifs d’accompagnement patient.</h2>
+          <p class="section-copy">
+            PSP existant, nouveau Patient Support Program, lancement dans une indication ou évolution d’un dispositif : identifions comment Kunto peut soutenir la qualité de vie, la tolérance, l’engagement et le pilotage.
+          </p>
+        </div>
+
+        <div id="form" class="contact-choice" style="scroll-margin-top:80px">
+          <div class="agenda-card">
+            <h3>Réservez directement un créneau de 30 minutes.</h3>
+            <p>
+              Choisissez le moment qui vous convient pour présenter votre programme et explorer les possibilités d’intégration avec Kunto.
+            </p>
+
+            <a class="btn btn-primary" id="agenda-cta"
+               href="https://bookings.cloud.microsoft/bookwithme/user/4bb349d6a2b94146aada60fd6831cde3%40kunto.fr?anonymous&amp;ismsaljsauthenabled"
+               target="_blank" rel="noopener">
+              Réserver un créneau de 30 minutes →
+            </a>
+          </div>
+
+          <div class="form-card">
+            <h3 style="margin:0 0 18px;font-size:26px">Ou complétez le formulaire.</h3>
+
+            <form id="lp-laboratoire-form" novalidate>
+              <!-- honeypot antispam (caché aux humains) -->
+              <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                <label for="lp-website">Site web (ne pas remplir)</label>
+                <input type="text" id="lp-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="firstname">Prénom <span class="req" aria-hidden="true">*</span></label>
+                  <input id="firstname" name="firstname" required aria-required="true" autocomplete="given-name" />
+                </div>
+
+                <div class="field">
+                  <label for="lastname">Nom <span class="req" aria-hidden="true">*</span></label>
+                  <input id="lastname" name="lastname" required aria-required="true" autocomplete="family-name" />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email professionnel <span class="req" aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" required aria-required="true" autocomplete="email" />
+                </div>
+
+                <div class="field">
+                  <label for="phone">Téléphone <span class="req" aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" type="tel" required aria-required="true" autocomplete="tel" placeholder="+33 ..." />
+                </div>
+
+                <div class="field">
+                  <label for="company">Laboratoire <span class="optional">(facultatif)</span></label>
+                  <input id="company" name="company" autocomplete="organization" />
+                </div>
+
+                <div class="field">
+                  <label for="function">Fonction <span class="optional">(facultatif)</span></label>
+                  <input id="function" name="function" autocomplete="organization-title" placeholder="Ex. Directeur médical, Chef de produit oncologie…" />
+                </div>
+
+                <div class="field full">
+                  <label for="besoin">Votre projet / besoin <span class="optional">(facultatif)</span></label>
+                  <textarea id="besoin" name="besoin" placeholder="Ex. PSP existant, nouvelle indication, programme d'accompagnement en oncologie…"></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary form-btn" type="submit" id="lp-submit-btn">Envoyer</button>
+
+              <div class="privacy">
+                En envoyant ce formulaire, vous acceptez d'être recontacté par l'équipe Kunto dans le cadre de votre demande.
+              </div>
+
+              <div id="lp-form-status" role="status" aria-live="polite" style="margin-top:12px;font-size:14px;font-weight:700;"></div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <img src="https://kunto.fr/wp-content/uploads/2025/12/logo-or.png" alt="Kunto" />
+    <div class="links">
+      <a href="https://kunto.fr/cgu">CGU</a>
+      <a href="https://kunto.fr/cgv">CGV</a>
+      <a href="https://kunto.fr/privacy">Confidentialité</a>
+    </div>
+    <div class="cr">© 2026 Kunto · le sport-santé au service du parcours de soin</div>
+  </footer>
+
+  <!-- Brevo tracker (identify + track) -->
+  <script>
+    (function() {
+      window.sib = { equeue: [], client_key: "z6t9zzuk0iru9uv6qcjczbcs" };
+      window.sib.email_id = '';
+      window.sendinblue = {};
+      for (var j = ['track', 'identify', 'trackLink', 'page'], i = 0; i < j.length; i++) {
+        (function(k) {
+          window.sendinblue[k] = function() {
+            var arg = Array.prototype.slice.call(arguments);
+            (window.sib[k] || function() {
+              var t = {};
+              t[k] = arg;
+              window.sib.equeue.push(t);
+            })(arg[0], arg[1], arg[2], arg[3]);
+          };
+        })(j[i]);
+      }
+      var n = document.createElement('script'),
+          i = document.getElementsByTagName('script')[0];
+      n.type = 'text/javascript';
+      n.id = 'sendinblue-js';
+      n.async = !0;
+      n.src = 'https://sibautomation.com/sa.js?key=' + window.sib.client_key;
+      i.parentNode.insertBefore(n, i);
+      window.sendinblue.page();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var LEAD_ENDPOINT = 'https://kunto.fr/wp-json/kunto/v1/lead';
+      var LEAD_SOURCE   = 'LP Laboratoire Oncologie';
+
+      // Tracking Brevo "rdv_click" sur les CTAs Bookings
+      function bindRdvTracking() {
+        var buttons = document.querySelectorAll('#agenda-cta, a[href*="bookings.cloud.microsoft"]');
+        buttons.forEach(function (el) {
+          el.addEventListener('click', function () {
+            try {
+              window.sendinblue && window.sendinblue.track && window.sendinblue.track('rdv_click', {}, {
+                source: LEAD_SOURCE,
+                cta: el.id || 'agenda-inline'
+              });
+            } catch (e) {}
+          });
+        });
+      }
+
+      // Handler du formulaire
+      function bindForm() {
+        var form   = document.getElementById('lp-laboratoire-form');
+        var status = document.getElementById('lp-form-status');
+        var btn    = document.getElementById('lp-submit-btn');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          // Honeypot
+          var hp = form.querySelector('input[name="website"]');
+          if (hp && hp.value.trim() !== '') {
+            status.textContent = 'Merci ! Votre demande a bien été envoyée.';
+            status.style.color = 'var(--green)';
+            form.reset();
+            return;
+          }
+
+          // Validation native (required + phone required)
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          var data = {
+            source:    LEAD_SOURCE,
+            firstname: form.firstname.value.trim(),
+            lastname:  form.lastname.value.trim(),
+            email:     form.email.value.trim(),
+            phone:     form.phone.value.trim(),
+            company:   form.company.value.trim(),
+            'function': form.elements['function'].value.trim(),
+            besoin:    form.besoin.value.trim(),
+            website:   ''
+          };
+
+          btn.disabled = true;
+          var originalLabel = btn.textContent;
+          btn.textContent = 'Envoi en cours…';
+          status.textContent = '';
+          status.style.color = '';
+
+          fetch(LEAD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
+          })
+          .then(function (res) {
+            return res.json().then(function (json) { return { ok: res.ok, status: res.status, json: json }; });
+          })
+          .then(function (r) {
+            if (r.ok && r.json && r.json.success) {
+              status.textContent = 'Merci ! Votre demande a bien été envoyée, notre équipe revient vers vous rapidement.';
+              status.style.color = 'var(--green)';
+              form.reset();
+              btn.textContent = 'Message envoyé ✓';
+
+              try {
+                window.sendinblue && window.sendinblue.identify && window.sendinblue.identify(data.email, {
+                  FIRSTNAME:   data.firstname,
+                  LASTNAME:    data.lastname,
+                  SMS:         data.phone,
+                  COMPANY:     data.company,
+                  FONCTION:    data['function'],
+                  SOURCE_URL:  window.location.href,
+                  LAST_ACTION: LEAD_SOURCE
+                });
+                window.sendinblue && window.sendinblue.track && window.sendinblue.track('lead_submit', {}, {
+                  source: LEAD_SOURCE
+                });
+              } catch (e) {}
+            } else {
+              var msg = (r.json && r.json.message) ? r.json.message : "Une erreur est survenue. Merci de réessayer ou de nous contacter par email.";
+              if (r.json && r.json.code === 'phone_required') {
+                msg = 'Le numéro de téléphone est obligatoire pour vous recontacter.';
+              }
+              status.textContent = msg;
+              status.style.color = '#dc2626';
+              btn.disabled = false;
+              btn.textContent = originalLabel;
+            }
+          })
+          .catch(function () {
+            status.textContent = "Impossible d'envoyer le message. Vérifiez votre connexion ou réessayez.";
+            status.style.color = '#dc2626';
+            btn.disabled = false;
+            btn.textContent = originalLabel;
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { bindRdvTracking(); bindForm(); });
+      } else {
+        bindRdvTracking();
+        bindForm();
+      }
+    })();
+  </script>
+
+</body>
+</html>

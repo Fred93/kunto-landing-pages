@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kunto · Ateliers Octobre Rose 2026 · Prévention cancer du sein en entreprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#E6007E;--pink2:#FF5AA8;--pink-d:#C40068;--cream:#FDF5F8;--cream2:#FBE7EE;--ink:#171412;--muted:#6b6459;--line:#f2dfe8;--dark:#1a1815;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+b,strong{font-family:inherit!important;font-weight:800;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+/* !important : le thème Salient impose ses propres polices/tailles de titres
+   sur mobile (<1000px), ce qui cassait le rendu (police serif, graisse 400) */
+h1,h2,h3,h4{line-height:1.12!important;font-weight:800!important;letter-spacing:-.02em!important;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif!important;color:var(--ink);}
+h1{font-size:clamp(32px,4.4vw,52px)!important;font-weight:900!important;}
+h2{font-size:clamp(27px,3.4vw,40px)!important;}
+h3{font-size:21px!important;font-weight:700!important;}
+.accent{color:var(--pink);}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin-bottom:18px;}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);}
+.sec{padding:84px 0;}
+.sec-head{max-width:780px;margin-bottom:44px;}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;text-decoration:none;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;font-family:inherit;}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;box-shadow:0 12px 26px -10px rgba(230,0,126,.7);}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-block{width:100%;justify-content:center;}
+.note{font-size:11.5px;color:#a79f92;}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(253,245,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+header .logo{height:30px;}
+header .hbtn{font-size:14px;padding:11px 20px;}
+
+/* hero */
+.hero{background:radial-gradient(130% 120% at 78% 0%,var(--cream2) 0%,var(--cream) 55%);padding:70px 0 84px;}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;}
+.hero .dates{font-weight:800;}
+.hero h1{margin-bottom:18px;}
+.hero .sub{font-size:20px;font-weight:700;margin-bottom:12px;}
+.hero p.desc{color:var(--muted);margin-bottom:24px;max-width:52ch;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;}
+.chip .d{width:7px;height:7px;border-radius:50%;background:var(--pink);}
+.chip b{font-weight:800;}
+
+/* form card */
+.formcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -35px rgba(23,20,18,.3);color:var(--ink);}
+.formcard h3{font-size:23px!important;margin-bottom:20px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;}
+.field input:focus,.field select:focus{outline:none;border-color:var(--pink);}
+.alt{text-align:center;font-size:14px;color:var(--muted);margin-top:14px;}
+.alt a{color:var(--pink);font-weight:700;}
+.field.hp{position:absolute;left:-9999px;top:-9999px;}
+.form-msg{display:none;padding:13px 15px;border-radius:10px;font-size:14px;font-weight:600;margin-bottom:14px;}
+.form-msg.ok{display:block;background:#e8f7ee;color:#1c7a43;border:1px solid #b9e7cc;}
+.form-msg.err{display:block;background:#fdecec;color:#b3261e;border:1px solid #f5c4c0;}
+
+/* mini benefits strip */
+.strip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px 0;}
+.strip .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;text-align:center;}
+.strip .ic{font-size:26px;margin-bottom:10px;}
+.strip b{display:block;font-size:17px;margin-bottom:6px;}
+.strip p{font-size:14.5px;color:var(--muted);}
+
+/* generic cards grid */
+.grid{display:grid;gap:20px;}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.card h3{margin-bottom:7px;}
+.card p{color:var(--muted);font-size:15px;}
+
+/* formats + ateliers */
+.subhead{margin:52px 0 22px;}
+.subhead h3{font-size:25px!important;}
+.subhead p{color:var(--muted);max-width:70ch;margin-top:6px;}
+.atelier{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.atelier .top{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;padding:20px 22px;}
+.atelier .top .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.92;}
+.atelier .top h3{color:#fff!important;margin-top:5px;font-size:20px!important;}
+.atelier .b{padding:20px 22px;flex:1;display:flex;flex-direction:column;}
+.atelier .b .bl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:10px;display:block;}
+.atelier .b .desc{font-size:14.5px;color:var(--muted);margin-bottom:14px;line-height:1.55;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;}
+.tag{background:var(--cream2);border:1px solid #f4c6d9;color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px;}
+.photos figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+.photos img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block;}
+.photos figcaption{padding:12px 16px;font-size:13.5px;color:var(--muted);font-weight:600;background:#fff;}
+.apabar{display:flex;gap:18px;align-items:center;background:var(--cream2);border:1px solid #f4c6d9;border-radius:16px;padding:22px 26px;margin-top:26px;}
+.apabar .bg{flex:0 0 auto;width:54px;height:54px;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;}
+.apabar p{font-size:15px;}
+
+/* Octobre Rose dark box */
+.seeph{background:var(--dark);color:#fff;border-radius:26px;padding:58px;text-align:center;position:relative;overflow:hidden;}
+.seeph:after{content:"";position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:rgba(230,0,126,.22);}
+.seeph .eyebrow{color:#fff;opacity:.75;}
+.seeph .theme{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--pink2);margin-bottom:22px;position:relative;}
+.seeph p{color:#d9d2c8;max-width:64ch;margin:0 auto 14px;position:relative;}
+.seeph p:last-child{margin-bottom:0;}
+.seeph strong{color:#fff;}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;}
+.quote .m{font-size:52px;line-height:.5;color:var(--pink);font-family:Georgia,serif;}
+.quote p{font-size:18px;font-style:italic;font-weight:500;margin:10px 0 16px;}
+.quote .who{font-weight:800;font-size:13.5px;color:var(--pink);letter-spacing:.05em;text-transform:uppercase;}
+.quote .who span{display:block;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;}
+.logos{margin-top:48px;text-align:center;}
+.logos .ll{font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:800;margin-bottom:26px;}
+.marquee{overflow:hidden;position:relative;}
+.marquee:before,.marquee:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none;}
+.marquee:before{left:0;background:linear-gradient(90deg,var(--cream),transparent);}
+.marquee:after{right:0;background:linear-gradient(270deg,var(--cream),transparent);}
+.marquee .track{display:flex;align-items:center;width:max-content;animation:kmarquee 45s linear infinite;}
+.marquee:hover .track{animation-play-state:paused;}
+.marquee img{height:40px;width:auto;margin-right:64px;flex:0 0 auto;}
+.marquee img.sq{height:54px;}
+@keyframes kmarquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion: reduce){.marquee .track{animation:none;flex-wrap:wrap;justify-content:center;width:100%;row-gap:20px;}}
+
+/* benefits merged */
+.blist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.bitem{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;}
+.bitem .c{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:2px;}
+.bitem b{display:block;font-size:16px;margin-bottom:3px;}
+.bitem span{color:var(--muted);font-size:14px;}
+
+/* guide */
+.guide{background:var(--cream2);border:1px solid #f4c6d9;border-radius:24px;padding:44px;display:grid;grid-template-columns:170px 1fr 320px;gap:36px;align-items:center;}
+.guide .cover{width:170px;height:224px;border-radius:12px;background:linear-gradient(160deg,var(--dark),#3a332c);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);}
+.guide .cover .t{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;}
+.guide .cover .big{font-size:26px;font-weight:900;line-height:1.05;color:var(--pink2);}
+.guide .cover .b{font-size:12px;opacity:.8;}
+.guide ul{list-style:none;margin:16px 0 0;}
+.guide li{display:flex;gap:9px;align-items:flex-start;font-size:15px;margin-bottom:9px;}
+.guide li .c{color:var(--pink);font-weight:800;}
+.guide .mini-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;}
+.guide .mini-form .lab{font-size:13px;font-weight:700;margin-bottom:12px;}
+
+/* final CTA */
+.final{background:var(--dark);color:#fff;}
+.final .grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.final h2{color:#fff;}
+.final .lead{color:#cfc7bc;}
+.final ul{list-style:none;margin:22px 0 0;}
+.final li{display:flex;gap:11px;margin-bottom:12px;color:#e7e0d5;font-size:15px;}
+.final li .c{color:var(--pink2);font-weight:800;}
+.final .altd{margin-top:18px;font-size:14px;color:#cfc7bc;}
+.final .altd a{color:var(--pink2);font-weight:700;}
+.consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);background:var(--cream2);border:1px solid #f4c6d9;border-radius:10px;padding:11px 12px;margin:6px 0 16px;}
+.consent input{margin-top:2px;}
+.consent b{color:var(--pink);}
+
+/* footer */
+footer{background:#0f0d0b;color:#9a938a;padding:38px 0;text-align:center;}
+footer img{height:28px!important;width:auto!important;max-width:120px;margin:0 auto 12px;opacity:.95;display:inline-block;}
+footer .links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px 0;}
+footer a{color:#cfc7bc;text-decoration:none;font-size:14px;}
+footer .cr{font-size:12px;margin-top:8px;}
+
+@media(max-width:920px){
+  .hero-grid,.final .grid2{grid-template-columns:1fr;}
+  .g3,.g4,.blist,.quotes,.strip .grid3,.photos{grid-template-columns:1fr;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .guide{grid-template-columns:1fr;text-align:center;}
+  .guide .cover{margin:0 auto;}
+  .guide li{justify-content:center;}
+  .sec{padding:58px 0;}
+  .seeph{padding:36px 22px;}
+  .apabar{flex-direction:column;text-align:center;}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px;}
+  /* 16px minimum : évite le zoom auto de Safari iOS au focus d'un champ */
+  .field input,.field select{font-size:16px;}
+  .hero{padding:44px 0 56px;}
+  .hero-grid{gap:34px;}
+  .sec{padding:48px 0;}
+  .sec-head{margin-bottom:30px;}
+  .g4{grid-template-columns:1fr;}
+  .formcard{padding:24px 18px;}
+  .card,.quote{padding:22px 18px;}
+  .quote p{font-size:16px;}
+  .guide{padding:28px 18px;gap:26px;}
+  .guide .mini-form{padding:18px 16px;}
+  .marquee:before,.marquee:after{width:42px;}
+  .marquee img{height:34px;margin-right:44px;}
+  .marquee img.sq{height:46px;}
+  .photos img{min-height:200px;}
+  .btn{padding:14px 22px;font-size:15px;}
+  header .hbtn{padding:9px 15px;font-size:13px;}
+  header .logo{height:26px;}
+  .chips{gap:8px;}
+  .chip{font-size:12.5px;padding:7px 12px;}
+  .strip{padding:38px 0;}
+  .strip .grid3{gap:24px;}
+  .seeph{border-radius:18px;}
+  .final .grid2{gap:34px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap">
+    <img class="logo" src="https://kunto.fr/wp-content/uploads/2025/12/logo-or.png" alt="Kunto" />
+    <a class="btn btn-primary hbtn" href="#contact">Être recontacté</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Octobre Rose 2026 · <span class="dates">1er au 31 octobre</span></div>
+      <h1>Octobre Rose :<br>donnez à vos équipes des <span class="accent">outils concrets</span></h1>
+      <div class="sub">Sensibiliser, expliquer et transmettre des repères utiles face au cancer du sein.</div>
+      <p class="desc">Face au cancer du sein, la prévention et le dépistage jouent un rôle essentiel. Octobre Rose est l'occasion de sensibiliser vos équipes, mais aussi de leur transmettre des outils concrets pour mieux comprendre, accompagner et agir au quotidien.</p>
+      <div class="chips">
+        <span class="chip"><span class="d"></span> Prévention &amp; dépistage</span>
+        <span class="chip"><span class="d"></span> Animé par des pros <b>santé, APA &amp; nutrition</b></span>
+        <span class="chip"><span class="d"></span> Sur site ou en visio</span>
+      </div>
+    </div>
+
+    <div class="formcard" id="contact">
+      <h3>Parlons de votre Octobre Rose</h3>
+      <div class="form-msg" data-msg></div>
+      <form data-kunto-form="lead" data-source="LP Octobre Rose - Hero">
+        <div class="row2">
+          <div class="field"><label>Prénom</label><input type="text" name="firstname" required autocomplete="given-name"></div>
+          <div class="field"><label>Nom</label><input type="text" name="lastname" required autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Email professionnel</label><input type="email" name="email" required autocomplete="email"></div>
+        <div class="field"><label>Entreprise</label><input type="text" name="company" required autocomplete="organization"></div>
+        <div class="field"><label>Téléphone <span class="note">(facultatif)</span></label><input type="tel" name="phone" autocomplete="tel"></div>
+        <div class="field hp"><label>Ne pas remplir</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-primary btn-block">Être recontacté</button>
+      </form>
+      <div class="alt">Vous préférez choisir un créneau directement ? <a href="https://bookings.cloud.microsoft/bookwithme/user/4bb349d6a2b94146aada60fd6831cde3%40kunto.fr?anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener">Prendre rendez-vous</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU 3 BÉNÉFICES -->
+<section class="strip">
+  <div class="wrap grid3">
+    <div><div class="ic">🎗️</div><b>Adopter des réflexes de prévention</b><p>Des repères simples mais essentiels pour agir au quotidien : dépistage, hygiène de vie, facteurs de risque.</p></div>
+    <div><div class="ic">🤝</div><b>Mieux comprendre, mieux soutenir</b><p>Comment en parler au travail, comment s'adapter, comment soutenir un proche ou un collègue sans maladresse.</p></div>
+    <div><div class="ic">🥗</div><b>Des conseils APA &amp; nutrition</b><p>Repartir avec des conseils concrets applicables au quotidien, en activité physique adaptée et en alimentation.</p></div>
+  </div>
+</section>
+
+<!-- FORMATS + ATELIERS -->
+<section class="sec" id="ateliers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Nos formats d'intervention</div>
+      <h2>Tous les collaborateurs ne s'engagent pas de la même manière. <span class="accent">Choisissez le bon format.</span></h2>
+      <p class="lead">Certains préfèrent écouter un expert, d'autres retiennent mieux en expérimentant. Chaque format transmet des repères simples, utiles et directement applicables au quotidien, au travail comme à la maison.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="ic">🎥</div><h3>Webinaire</h3><p>1h en visio animée par un professionnel de santé, un enseignant APA ou une diététicienne Kunto. Accessible à tous vos collaborateurs, quel que soit leur site.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Atelier présentiel</h3><p>1h sur site en activité physique adaptée ou en nutrition. Accessible à tous les profils, valides comme PSH. Kunto gère l'animation et les supports.</p></div>
+      <div class="card"><div class="ic">💡</div><h3>Quiz digital</h3><p>Format ludique sur Teams ou Kahoot avec classement en direct et récompenses. Tous vos sites en simultané pour mobiliser largement.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>Programme app Kunto</h3><p>Accès à nos programmes APA et nutrition dédiés à la prévention. Un geste concret qui prolonge Octobre Rose sur toute l'année.</p></div>
+    </div>
+
+    <div class="subhead">
+      <h3>Les actions Kunto pour Octobre Rose</h3>
+      <p>6 formats à combiner pour construire un temps fort cohérent et engageant, sensibiliser largement et donner à chacun des outils concrets pour agir.</p>
+    </div>
+    <div class="grid g3">
+
+      <div class="atelier">
+        <div class="top"><div class="k">Webinaire · 1h en visio</div><h3>Charge mentale &amp; maladie chronique</h3></div>
+        <div class="b">
+          <p class="desc">Un temps d'échange animé par un professionnel de santé Kunto sur l'impact psychologique d'une maladie chronique comme le cancer du sein. Pour les personnes concernées, leurs proches et leurs collègues : comment en parler, comment s'adapter, comment soutenir sans maladresse. Format live avec questions-réponses.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Écoute</span><span class="tag">Soutien sans maladresse</span><span class="tag">Multi-sites</span></div>
+        </div>
+      </div>
+
+      <div class="atelier">
+        <div class="top"><div class="k">Webinaire · 1h en visio</div><h3>Sport, nutrition &amp; cancer du sein</h3></div>
+        <div class="b">
+          <p class="desc">Une session concrète sur le rôle de l'activité physique adaptée et de la nutrition dans la prévention du cancer du sein et l'accompagnement pendant et après les traitements. Animé par un enseignant APA et une diététicienne Kunto. Conseils applicables au quotidien, sans équipement.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Prévention</span><span class="tag">APA &amp; nutrition</span><span class="tag">Applicable au quotidien</span></div>
+        </div>
+      </div>
+
+      <div class="atelier">
+        <div class="top"><div class="k">Atelier présentiel · 1h sur site</div><h3>Bougeons Rose</h3></div>
+        <div class="b">
+          <p class="desc">Un atelier d'activité physique douce, animé par un enseignant APA Kunto : étirements, renforcement musculaire doux, respiration. Focus sur les exercices bénéfiques pour la prévention et le mieux-être des femmes touchées par le cancer du sein. 100% inclusif, tous profils physiques, valides comme PSH.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Mouvement doux</span><span class="tag">100% inclusif</span><span class="tag">Encadré APA</span></div>
+        </div>
+      </div>
+
+      <div class="atelier">
+        <div class="top"><div class="k">Quiz digital · Teams ou Kahoot</div><h3>Quiz Octobre Rose</h3></div>
+        <div class="b">
+          <p class="desc">Un quiz interactif sur la prévention du cancer du sein, les facteurs de risque, l'importance du dépistage et les bons réflexes au quotidien. Format ludique avec classement en direct et récompenses pour les meilleurs scores. Tous vos collaborateurs en simultané, sur n'importe quel site.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Ludique</span><span class="tag">Grande audience</span><span class="tag">Classement live</span></div>
+        </div>
+      </div>
+
+      <div class="atelier">
+        <div class="top"><div class="k">Application mobile · toute l'année</div><h3>Programme prévention cancer</h3></div>
+        <div class="b">
+          <p class="desc">Accès à l'application Kunto et aux programmes APA et nutrition dédiés à la santé féminine : exercices adaptés, alimentation anti-inflammatoire, gestion du stress et du sommeil. Un geste concret qui prolonge Octobre Rose sur toute l'année et ancre les repères dans le quotidien.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Santé féminine</span><span class="tag">Anti-inflammatoire</span><span class="tag">12 mois d'accompagnement</span></div>
+        </div>
+      </div>
+
+      <div class="atelier">
+        <div class="top"><div class="k">Atelier présentiel · 1h sur site</div><h3>Alimentation &amp; prévention du cancer</h3></div>
+        <div class="b">
+          <p class="desc">Un atelier animé par une diététicienne Kunto autour du lien entre alimentation et cancer du sein : aliments protecteurs et anti-inflammatoires, habitudes à adopter au quotidien, recettes simples. Format interactif avec dégustation de produits sains. Accessible à tous, hommes comme femmes, valides comme PSH. Kunto gère l'animation, les supports et les produits de dégustation.</p>
+          <span class="bl">Bénéfices</span>
+          <div class="tags"><span class="tag">Dégustation</span><span class="tag">Recettes concrètes</span><span class="tag">Tous publics</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="apabar">
+      <div class="bg">APA</div>
+      <p><strong>L'Activité Physique Adaptée (APA)</strong> utilise l'activité physique comme un levier de santé, de prévention et d'inclusion, grâce à des pratiques accessibles à chacun. Nos ateliers sont animés par des professionnels diplômés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ILS L'ONT VÉCU (témoignages réels) -->
+<section class="sec" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Ils l'ont vécu</div>
+      <h2>Une expérience dont on reparle longtemps après</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="m">“</div>
+        <p>Kunto s'est imposé comme un acteur incontournable, apportant une solution innovante aux défis de l'inclusion et du bien-être au travail.</p>
+        <div class="who">Wilfried Arrouays <span>DRH · Mutuelle Intégrance</span></div>
+      </div>
+      <div class="quote">
+        <div class="m">“</div>
+        <p>Kunto incarne l'innovation au service de l'inclusion. Leur solution démontre un réel potentiel de transformation dans le domaine de la santé préventive.</p>
+        <div class="who">Pascal Andrieux <span>DG · Fondation Malakoff Humanis Innovation Santé</span></div>
+      </div>
+    </div>
+    <div class="logos">
+      <div class="ll">Ils nous font confiance</div>
+      <div class="marquee" aria-label="Logos des organisations accompagnées par Kunto">
+        <div class="track">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-engie.png?v=2" alt="Logo ENGIE" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-malakoff-humanis.png" alt="Logo Malakoff Humanis" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-pwc.png" alt="Logo PwC" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-deloitte.png" alt="Logo Deloitte" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-banque-populaire.png?v=2" alt="Logo Banque Populaire" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-pfizer.png?v=2" alt="Logo Pfizer" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-caisse-depargne.png" alt="Logo Caisse d'Épargne" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-randstad.png" alt="Logo Randstad" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-cnp-assurances.png" alt="Logo CNP Assurances" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-eiffage-metal.png?v=2" alt="Logo Eiffage Métal" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-saur.png" alt="Logo Saur" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-groupe-henner.png" alt="Logo Groupe Henner" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-cci-france.png" alt="Logo CCI France" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-upcoop.png" alt="Logo UpCoop" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-mutuelle-integrance.png" alt="Logo Mutuelle Intégrance" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-anrh.png" alt="Logo ANRH" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-grand-paris-sud.png" alt="Logo Grand Paris Sud" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-ville-de-courbevoie.png" alt="Logo Ville de Courbevoie" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-engie.png?v=2" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-malakoff-humanis.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-pwc.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-deloitte.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-banque-populaire.png?v=2" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-pfizer.png?v=2" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-caisse-depargne.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-randstad.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-cnp-assurances.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-eiffage-metal.png?v=2" alt="" aria-hidden="true" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-saur.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-groupe-henner.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-cci-france.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-upcoop.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-mutuelle-integrance.png" alt="" aria-hidden="true" loading="lazy">
+          <img class="sq" src="https://kunto.fr/wp-content/uploads/2026/07/logo-anrh.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-grand-paris-sud.png" alt="" aria-hidden="true" loading="lazy">
+          <img src="https://kunto.fr/wp-content/uploads/2026/07/logo-ville-de-courbevoie.png" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LES TEMPS FORTS -->
+<section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Les temps forts ne créent pas une culture santé. <span class="accent">Ils la font vivre.</span></h2>
+      <p class="lead">Octobre Rose, Movember, la Semaine QVCT ou la Journée mondiale de la santé sont bien plus que des rendez-vous inscrits au calendrier. Ils rendent visibles vos engagements, valorisent les actions menées tout au long de l'année et créent un moment fédérateur autour de la prévention.</p>
+      <p class="lead" style="margin-top:12px;">Parce qu'une culture de la santé se construit à travers des expériences partagées.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ic">👁️</div><h3>Rendez vos engagements visibles</h3><p>Incarnez concrètement votre politique QVCT et votre marque employeur par une action mémorable autour de la santé.</p></div>
+      <div class="card"><div class="ic">🎗️</div><h3>Embarquez les collaborateurs</h3><p>Une expérience collective qui mobilise vos équipes autour d'une cause qui touche 1 femme sur 8 au cours de sa vie.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Créez des échanges sincères</h3><p>Parler du cancer et de la maladie au travail, c'est aussi parler de la façon dont on prend soin les uns des autres.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OCTOBRE ROSE box -->
+<section class="sec">
+  <div class="wrap" style="max-width:900px;">
+    <div class="seeph">
+      <div class="eyebrow">Octobre Rose · Mois de la sensibilisation au cancer du sein</div>
+      <div class="theme">« Face au cancer du sein, la prévention et le dépistage jouent un rôle essentiel. »</div>
+      <p>Lorsqu'une personne est touchée par un cancer, la maladie ne s'arrête pas à la porte de l'entreprise. Comment en parler ? Comment adapter son accompagnement ? Comment soutenir sans être maladroit ?</p>
+      <p><strong>Un professionnel de santé Kunto apporte des repères concrets aux personnes concernées, à leurs proches, à leurs collègues et aux managers.</strong></p>
+      <p>Et parce que l'activité physique joue un rôle à chaque étape face au cancer du sein (en prévention, pendant les traitements, après la maladie), nos ateliers permettent à chacun de découvrir des mouvements doux, accessibles et faciles à reproduire au quotidien.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI CHOISIR KUNTO -->
+<section class="sec" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pourquoi choisir Kunto&nbsp;?</h2>
+      <p class="lead"><strong style="color:var(--ink);">Partagez vos enjeux. Nous construisons le programme qui vous ressemble.</strong> De la préparation jusqu'au bilan, un format adapté à votre organisation, vos équipes et vos objectifs.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="ic">🩺</div><h3>Une expertise santé complète</h3><p>Professionnels de santé, enseignants APA diplômés et diététiciennes : les bons intervenants pour chaque format.</p></div>
+      <div class="card"><div class="ic">🛠️</div><h3>Une organisation simplifiée</h3><p>Vous partagez vos objectifs, nous concevons un format adapté à votre organisation, de la préparation jusqu'au bilan.</p></div>
+      <div class="card"><div class="ic">📍</div><h3>Des formats qui s'adaptent</h3><p>Octobre Rose, Movember, Semaine QVCT, séminaire ou journée d'équipe : chaque intervention est construite sur mesure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE OCTOBRE ROSE (lead magnet) -->
+<section class="sec" style="padding-top:0;">
+  <div class="wrap">
+    <div class="guide">
+      <div class="cover">
+        <div class="t">Guide pratique</div>
+        <div class="big">Octobre<br>Rose<br>2026</div>
+        <div class="b">Prévention, dépistage &amp; accompagnement.<br>Kunto</div>
+      </div>
+      <div>
+        <div class="eyebrow">Ressource offerte</div>
+        <h2 style="font-size:28px;margin-bottom:10px;">Votre outil pour préparer <span class="accent">Octobre Rose 2026</span></h2>
+        <p class="lead">Le <strong style="color:var(--ink);">Guide pratique Octobre Rose 2026</strong> vous accompagne pas à pas pour construire un temps fort qui mobilise durablement vos équipes autour de la prévention du cancer du sein.</p>
+        <ul>
+          <li><span class="c">✓</span> La méthode projet en 5 étapes</li>
+          <li><span class="c">✓</span> Un rétroplanning prêt à suivre</li>
+          <li><span class="c">✓</span> Le tableau de mesure d'impact à remplir</li>
+          <li><span class="c">✓</span> Les erreurs à éviter</li>
+        </ul>
+      </div>
+      <div class="mini-form">
+        <div class="lab">Où l'envoyer ?</div>
+        <div class="form-msg" data-msg></div>
+        <form data-kunto-form="lead" data-source="LP Octobre Rose - Guide">
+          <div class="field"><input type="text" name="firstname" placeholder="Prénom" required></div>
+          <div class="field"><input type="text" name="lastname" placeholder="Nom" required></div>
+          <div class="field"><input type="email" name="email" placeholder="Email professionnel" required></div>
+          <div class="field"><input type="text" name="company" placeholder="Entreprise" required></div>
+          <input type="hidden" name="guide" value="1">
+          <div class="field hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+          <button type="submit" class="btn btn-primary btn-block">Recevoir le guide</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="sec final">
+  <div class="wrap grid2">
+    <div>
+      <div class="eyebrow" style="color:var(--pink2);">Passons à l'action</div>
+      <h2>Construisons ensemble votre <span class="accent">journée sur mesure.</span></h2>
+      <p class="lead" style="margin-top:14px;">Webinaire, quiz, ateliers... les formats peuvent être combinés pour créer un temps fort cohérent et engageant, dont l'impact se prolonge au-delà d'Octobre Rose. Partagez vos enjeux, nous construisons le programme qui vous ressemble.</p>
+      <ul>
+        <li><span class="c">✓</span> Un échange sans engagement avec un expert Kunto</li>
+        <li><span class="c">✓</span> Une proposition sur-mesure selon vos effectifs et objectifs</li>
+        <li><span class="c">✓</span> Un temps fort dont l'impact se prolonge toute l'année</li>
+      </ul>
+      <div class="altd">Vous préférez réserver un créneau directement ? <a href="https://bookings.cloud.microsoft/bookwithme/user/4bb349d6a2b94146aada60fd6831cde3%40kunto.fr?anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener">Prendre rendez-vous</a></div>
+    </div>
+    <div class="formcard">
+      <div class="form-msg" data-msg></div>
+      <form data-kunto-form="lead" data-source="LP Octobre Rose - CTA final">
+        <div class="row2">
+          <div class="field"><label>Prénom</label><input type="text" name="firstname" required autocomplete="given-name"></div>
+          <div class="field"><label>Nom</label><input type="text" name="lastname" required autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label>Email professionnel</label><input type="email" name="email" required autocomplete="email"></div>
+        <div class="field"><label>Entreprise</label><input type="text" name="company" required autocomplete="organization"></div>
+        <div class="row2">
+          <div class="field"><label>Nb de collaborateurs</label>
+            <select name="size"><option value="">Sélectionner</option><option>1 à 49</option><option>50 à 249</option><option>250 à 999</option><option>1 000 et plus</option></select>
+          </div>
+          <div class="field"><label>Téléphone <span class="note">(facultatif)</span></label><input type="tel" name="phone" autocomplete="tel"></div>
+        </div>
+        <div class="field hp"><label>Ne pas remplir</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="guide" value="1" checked> Recevez aussi le <b>&nbsp;Guide pratique Octobre Rose 2026</b>.</label>
+        <button type="submit" class="btn btn-primary btn-block">Être recontacté</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://kunto.fr/wp-content/uploads/2025/12/logo-or.png" alt="Kunto" />
+  <div class="links"><a href="https://kunto.fr/cgu">CGU</a><a href="https://kunto.fr/cgv">CGV</a><a href="https://kunto.fr/privacy">Confidentialité</a></div>
+  <div class="cr">© 2026 Kunto · le sport-santé pour tous</div>
+</footer>
+
+<script type="text/javascript">
+/* Tracker Brevo : visites + événements, reliés à la fiche contact dès identification */
+(function() {
+  window.sib = { equeue: [], client_key: "rb41jnqmmuh5878paqpx8f2m" };
+  window.sendinblue = {};
+  for (var j = ['track', 'identify', 'trackLink', 'page', 'trackEvent'], i = 0; i < j.length; i++) {
+    (function(k) {
+      window.sendinblue[k] = function() {
+        var arg = Array.prototype.slice.call(arguments);
+        (window.sib[k] || function() {
+          var t = {};
+          t[k] = arg;
+          window.sib.equeue.push(t);
+        })(arg[0], arg[1], arg[2], arg[3]);
+      };
+    })(j[i]);
+  }
+  var n = document.createElement("script"),
+      s = document.getElementsByTagName("script")[0];
+  n.type = "text/javascript"; n.id = "sendinblue-js"; n.async = true;
+  n.src = "https://sibautomation.com/sa.js?key=" + window.sib.client_key;
+  s.parentNode.insertBefore(n, s);
+  window.sendinblue.page();
+})();
+</script>
+
+<script>
+(function(){
+  var API = 'https://kunto.fr/wp-json/kunto/v1/';
+  var GUIDE_URL = 'https://kunto.fr/wp-content/uploads/2026/07/guide-octobre-rose-2026-kunto.pdf';
+
+  /* Tracking des clics sur les CTA de prise de RDV (agenda Mehdi via Microsoft Bookings) */
+  document.querySelectorAll('a[href*="bookings.cloud.microsoft"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      try { window.sendinblue.track('rdv_click', {}, { data: { page: 'LP Octobre Rose 2026' } }); } catch(e) {}
+    });
+  });
+  document.querySelectorAll('[data-kunto-form]').forEach(function(f){
+    var endpoint = f.getAttribute('data-kunto-form'); // 'lead'
+    var box = f.parentElement.querySelector('[data-msg]');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (box) { box.className = 'form-msg'; }
+      var data = { source: f.getAttribute('data-source') || 'LP Octobre Rose' };
+      new FormData(f).forEach(function(v, k){ data[k] = v; });
+      /* case cochée ou champ hidden guide=1 dans le mini-form Guide */
+      var gEl = f.querySelector('[name="guide"]');
+      data.guide = gEl && (gEl.type === 'hidden' ? gEl.value === '1' : gEl.checked) ? 1 : 0;
+      var isGuideForm = (data.source || '').indexOf('Guide') !== -1;
+      var btn = f.querySelector('button[type="submit"]');
+      var old = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      fetch(API + endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        if (res.ok && res.j && res.j.success) {
+          var withGuide = isGuideForm || data.guide === 1;
+          if (box) {
+            box.className = 'form-msg ok';
+            if (withGuide) {
+              box.innerHTML = (isGuideForm
+                ? 'Merci ! Le téléchargement démarre. '
+                : 'Merci ! Votre demande a bien été envoyée. ')
+                + '<a href="' + GUIDE_URL + '" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline;color:inherit;">Télécharger le guide (PDF)</a>';
+            } else {
+              box.textContent = 'Merci ! Votre demande a bien été envoyée. Nous revenons vers vous très vite.';
+            }
+          }
+          if (isGuideForm) {
+            /* Ouvre le guide direct, sans attendre l'email */
+            window.open(GUIDE_URL, '_blank');
+          }
+          /* Identification Brevo : relie ce visiteur (et ses clics passés/futurs) à sa fiche contact */
+          try {
+            window.sendinblue.identify(data.email, {
+              PRENOM: data.firstname || '',
+              NOM: data.lastname || '',
+              COMPANY: data.company || ''
+            });
+            window.sendinblue.track(isGuideForm ? 'guide_submit' : 'lead_submit',
+              { email: data.email },
+              { data: { source: data.source, company: data.company || '' } });
+          } catch(e) {}
+          f.reset();
+        } else {
+          if (box) { box.className = 'form-msg err'; box.textContent = (res.j && res.j.message) ? res.j.message : 'Une erreur est survenue. Merci de réessayer.'; }
+        }
+      }).catch(function(){
+        if (box) { box.className = 'form-msg err'; box.textContent = 'Erreur réseau. Merci de réessayer.'; }
+      }).finally(function(){ btn.disabled = false; btn.textContent = old; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

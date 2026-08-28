@@ -1,0 +1,26 @@
+Portfolio License — Frédéric Tétard × Kunto SAS
+==================================================
+
+Copyright (c) 2025-2026 Frédéric Tétard & Kunto SAS
+
+Ce dépôt regroupe des landing pages conçues et développées pour Kunto,
+publiées ici à des fins de PORTFOLIO et de démonstration technique.
+
+Autorisations :
+- Consultation libre du code HTML/CSS/JavaScript
+- Réutilisation des patterns d'intégration à des fins d'apprentissage
+- Fork et étude à des fins non-commerciales
+
+Restrictions :
+- Toute réutilisation COMMERCIALE nécessite une autorisation écrite préalable
+- Les MARQUES, LOGOS, CONTENUS ÉDITORIAUX, PHOTOS et VIDÉOS de Kunto SAS
+  et de ses partenaires (Centre Léon Bérard, Institut Curie, Unicancer,
+  Patients en réseau, AF3M, IUCT Oncopole, GEFLUC France, Maison Sport-Santé,
+  et tout autre ayant droit) restent la propriété exclusive de leurs
+  détenteurs respectifs. Ils NE PEUVENT PAS être réutilisés hors de ce
+  contexte de portfolio, même à des fins non-commerciales.
+- Les URLs de production (kunto.fr), les endpoints API, les identifiants
+  clients (Brevo, Microsoft Bookings) restent la propriété exclusive de
+  Kunto SAS.
+
+Pour toute autre demande : frederic.tetard@kunto.fr
